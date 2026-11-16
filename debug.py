@@ -1,41 +1,67 @@
-# 完整处理流程
-
 
 import cv2
 from pathlib import Path
 
 from Modules.utils.img_io import *
+from Modules.utils.segmentation import (
+    segment_person,
+    extract_person
+)
 
-def test_image_io():
 
-    project_root = Path(__file__).resolve().parents[2]
+def test_segmentation():
 
+    # ============================================================
+    # 1. Paths
+    # ============================================================
     image_path = r"E:\FaceBeautySystem\data\test.png"
-    save_path = r"E:\FaceBeautySystem\res\test_resized.png"
 
-    # 1. 读取
+    save_dir = Path(r"E:\FaceBeautySystem\res")
+    save_dir.mkdir(parents=True, exist_ok=True)
+
+    # ============================================================
+    # 2. Read Image
+    # ============================================================
     image = read_image(image_path)
 
-    print("Original shape:", image.shape)
+    # ============================================================
+    # 3. Person Segmentation
+    # ============================================================
+    mask = segment_person(
+        image,
+        threshold=25,
+        patch_size=20,
+        kernel_size=5
+    )
 
-    # 2. 调整尺寸
-    resized = resize_image(image, width=100,height=10)
+    # ============================================================
+    # 4. Extract Person
+    # ============================================================
+    person = extract_person(image, mask)
 
-    print("Resized shape:", resized.shape)
+    # ============================================================
+    # 5. Save Results
+    # ============================================================
+    save_image(
+        mask,
+        save_dir / "person_mask.png"
+    )
 
-    # 3. 保存
-    save_image(resized, save_path)
+    save_image(
+        person,
+        save_dir / "person_extracted.png"
+    )
 
-    print("Saved to:", save_path)
-
-    # 4. 显示
+    # ============================================================
+    # 6. Display
+    # ============================================================
     cv2.imshow("Original", image)
-    cv2.imshow("Resized", resized)
+    cv2.imshow("Binary Mask", mask)
+    cv2.imshow("Extracted Person", person)
 
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
-    test_image_io()
-
+    test_segmentation()

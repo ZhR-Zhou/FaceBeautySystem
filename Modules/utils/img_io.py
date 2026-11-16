@@ -9,7 +9,7 @@ def read_image(image_path):
     image_path = Path(image_path)
     image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
     if image is None:
-        raise FileNotFoundError(f"Error can't read img: {image_path}")
+        raise ValueError(f"Error can't read img: {image_path}")
     return image
 
 
@@ -21,7 +21,7 @@ def save_image(image, save_path):
     save_path.parent.mkdir(parents=True, exist_ok=True)
     success = cv2.imwrite(str(save_path), image)
     if not success:
-        raise IOError(f"Error can't save: {save_path}")
+        raise ValueError(f"Error can't save: {save_path}")
     return save_path
 
 
@@ -56,12 +56,7 @@ def resize_image(image, width=None, height=None,
         interpolation = (
             cv2.INTER_AREA
             if width < w or height < h
-            else cv2.INTER_LINEAR
-        )
+            else cv2.INTER_LINEAR)
 
-    resized = cv2.resize(
-        image,
-        (width, height),
-        interpolation=interpolation
-    )
+    resized = cv2.resize(image,(width, height),interpolation=interpolation)
     return resized
