@@ -28,9 +28,7 @@ def estimate_background_color(image, patch_size=20):
 
     corners = [
         lab[:p, :p],
-        lab[:p, w-p:],
-        lab[h-p:, :p],
-        lab[h-p:, w-p:]
+        lab[:p, w-p:]
     ]
 
     pixels = np.concatenate(

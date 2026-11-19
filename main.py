@@ -1,5 +1,13 @@
+
+from pathlib import Path
+
 from config import Pipeline_Config
 from Modules.pipeline import process_pipeline
+from Modules.utils.evaluation import (
+    annotate_blemishes,
+    annotate_max_change
+)
+from Modules.utils.img_io import save_image
 
 
 def main():
@@ -49,8 +57,54 @@ def main():
         compose_feather_size=cfg.composition.feather_size
     )
 
+    # ============================================================
+    # 3. Evaluation
+    # ============================================================
+
+    save_dir = Path(cfg.image.save_path).parent
+    save_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Blemish location annotation
+    blemish_annotated = annotate_blemishes(
+        image=results["portrait"],
+        blemish_mask=results["blemish_mask"],
+        person_mask=results["person_mask"],
+        min_area=40,
+        min_fill_ratio=0.30,
+        max_aspect_ratio=2.5
+    )
+
+    save_image(
+        blemish_annotated,
+        save_dir / "blemish_annotated.png"
+    )
+
+    # 2. Maximum change region
+    max_change_annotated = annotate_max_change(
+        original=results["portrait"],
+        beautified=results["beautified"],
+        person_mask=results["person_mask"],
+        final_image=results["result"],
+        blemish_mask=results["blemish_mask"],
+        focus_blemishes=True,
+        window_size=65
+    )
+
+    save_image(
+        max_change_annotated,
+        save_dir / "max_change_annotated.png"
+    )
+
+    # ============================================================
+    # 4. Results
+    # ============================================================
+    results["blemish_annotated"] = blemish_annotated
+    results["max_change_annotated"] = max_change_annotated
+
     print("Pipeline completed successfully.")
-    print(f"Result saved to: {cfg.image.save_path}")
+    print(f"Final result: {cfg.image.save_path}")
+    print(f"Blemish annotation: {save_dir / 'blemish_annotated.png'}")
+    print(f"Maximum change: {save_dir / 'max_change_annotated.png'}")
 
     return results
 

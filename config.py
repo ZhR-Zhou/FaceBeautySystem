@@ -1,8 +1,6 @@
 # 集中管理算法参数
-
 from dataclasses import dataclass
 from pathlib import Path
-
 
 # ============================================================
 # 1. Image IO Configuration
@@ -11,7 +9,7 @@ from pathlib import Path
 @dataclass
 class Image_Config:
     portrait_path: str = r"E:\FaceBeautySystem\data\test.png"
-    background_path: str = r"E:\FaceBeautySystem\data\background.png"
+    background_path: str = r"E:\FaceBeautySystem\data\background.jpg"
     save_path: str = r"E:\FaceBeautySystem\res\final_result.png"
 
 
@@ -22,7 +20,7 @@ class Image_Config:
 @dataclass
 class Background_Config:
     kernel_size: int = 31
-    sigma: float = 10.0
+    sigma: float = 2.0
 
 
 # ============================================================
@@ -31,9 +29,9 @@ class Background_Config:
 
 @dataclass
 class Segmentation_Config:
-    threshold: float = 25.0
-    patch_size: int = 20
-    kernel_size: int = 5
+    threshold: float = 18.0
+    patch_size: int = 11
+    kernel_size: int = 16
 
 
 # ============================================================
@@ -42,11 +40,11 @@ class Segmentation_Config:
 
 @dataclass
 class Blemish_Config:
-    blackhat_size: int = 7
-    threshold: int = 11
-    min_area: int = 39
-    max_area: int = 230
-    inpaint_radius: float = 4.0
+    blackhat_size: int = 81
+    threshold: int = 30
+    min_area: int = 31
+    max_area: int = 3050
+    inpaint_radius: float = 7.0
     skin_mask: object = None
 
 
@@ -56,11 +54,11 @@ class Blemish_Config:
 
 @dataclass
 class Wrinkle_Config:
-    sigma_fine: float = 1.5
-    sigma_coarse: float = 4.0
-    fine_suppression: float = 0.6
-    medium_suppression: float = 0.8
-    strength: float = 0.8
+    sigma_fine: float = 4.1
+    sigma_coarse: float = 8.5
+    fine_suppression: float = 0.85
+    medium_suppression: float = 0.44
+    strength: float = 0.82
     skin_mask: object = None
 
 
@@ -70,8 +68,8 @@ class Wrinkle_Config:
 
 @dataclass
 class Composition_Config:
-    erode_size: int = 3
-    feather_size: int = 5
+    erode_size: int = 13
+    feather_size: int = 25
 
 
 # ============================================================
