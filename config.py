@@ -8,7 +8,7 @@ from pathlib import Path
 
 @dataclass
 class Image_Config:
-    portrait_path: str = r"E:\FaceBeautySystem\data\test.png"
+    portrait_path: str = r"E:\FaceBeautySystem\data\portrait.png"
     background_path: str = r"E:\FaceBeautySystem\data\background.jpg"
     save_path: str = r"E:\FaceBeautySystem\res\final_result.png"
 
