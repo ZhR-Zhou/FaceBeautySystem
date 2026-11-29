@@ -56,7 +56,7 @@ streamlit run app.py
 
 参数修改后**不会自动处理**，只有再次点击「开始处理」才应用新参数。
 
-## 4. 命令行运行（可选）
+## 4. 命令行运行
 
 `main.py` 会读取 `config.py` 中的本地图片路径，因此运行前需要把 `Image_Config` 里的路径修改为实际存在的文件，例如 `data/portrait.png` 和 `data/background.jpg`。
 
